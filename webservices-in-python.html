@@ -1,0 +1,1569 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Inleiding tot de programmeertaal Python 2.7 aan de hand van voorbeelden">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/nl-python2.7-mars-2012/webservices-in-python.html">
+      
+      
+        <link rel="prev" href="de-netwerkfuncties-van-python.html">
+      
+      
+        <link rel="next" href="oefening-impots-met-een-service-web.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>12. Webservices in Python - Inleiding tot de programmeertaal Python 2.7 aan de hand van voorbeelden</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Inleiding tot de programmeertaal Python 2.7 aan de hand van voorbeelden";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#12-webservices-in-python" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Inleiding tot de programmeertaal Python 2.7 aan de hand van voorbeelden" class="md-header__button md-logo" aria-label="Inleiding tot de programmeertaal Python 2.7 aan de hand van voorbeelden" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Inleiding tot de programmeertaal Python 2.7 aan de hand van voorbeelden
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              12. Webservices in Python
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar donkere modus"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar donkere modus" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar lichte modus"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar lichte modus" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/nl-python2.7-mars-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Inleiding tot de programmeertaal Python 2.7 aan de hand van voorbeelden" class="md-nav__button md-logo" aria-label="Inleiding tot de programmeertaal Python 2.7 aan de hand van voorbeelden" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Inleiding tot de programmeertaal Python 2.7 aan de hand van voorbeelden
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/nl-python2.7-mars-2012" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welkom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="voorwoord.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Voorwoord
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="een-python-interpreter-installeren.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Een Python-interpreter installeren
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="de-basis.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. De basis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="toepassingsopdracht---impots.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Toepassingsopdracht – [IMPOTS]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="klassen-en-objecten.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Klassen en objecten
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="de-uitzonderingen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. De uitzonderingen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="laagarchitectuur-en-programmeren-via-interfaces.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Laagarchitectuur en programmeren via interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="toepassingsopdracht---impots-met-gelaagde-architectuur.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Toepassingsopdracht – [IMPOTS] met gelaagde architectuur
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="gebruik-van-sgbd-mysql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Gebruik van SGBD MySQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="oefening-impots-met-mysql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Oefening [IMPOTS] met MySQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="de-netwerkfuncties-van-python.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. De netwerkfuncties van Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Webservices in Python
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="webservices-in-python.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Webservices in Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#121-clientserver-toepassing-voor-datum-en-tijd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1. Client/server-toepassing voor datum en tijd
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.1. Client/server-toepassing voor datum en tijd">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1211-de-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1.1. De server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1212-twee-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1.2. Twee tests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1213-een-geprogrammeerde-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1.3. Een geprogrammeerde client
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1214-resultaten" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1.4. Resultaten
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#122-het-ophalen-door-de-server-van-de-door-de-client-verzonden-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2. Het ophalen door de server van de door de client verzonden parameters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.2. Het ophalen door de server van de door de client verzonden parameters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1221-de-webservice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2.1. De webservice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1222-de-client-get" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2.2. De client GET
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1223-de-resultaten" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2.3. De resultaten
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1224-de-client-post" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2.4. De client POST
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1225-de-resultaten" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2.5. De resultaten
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#123-het-ophalen-van-omgevingsvariabelen-van-een-webservice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.3. Het ophalen van omgevingsvariabelen van een webservice
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.3. Het ophalen van omgevingsvariabelen van een webservice">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1231-de-webservice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.3.1. De webservice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1232-het-geprogrammeerde-clientprogramma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.3.2. Het geprogrammeerde clientprogramma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1233-resultaten" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.3.3. Resultaten
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="oefening-impots-met-een-service-web.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Oefening [IMPOTS] met een service WEB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="documentverwerking-xml.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Documentverwerking XML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="oefening-impots-met-xml.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Oefening [IMPOTS] met XML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="refheading383302423505" name="refheading383302423505" class="odt-bookmark-anchor"></span></p>
+<h1 id="12-webservices-in-python">12. <span style="color: #365f91">Webservices in Python</span></h1>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000E30000014CB0D83B1A.png" width="159" height="232" style="display:inline-block; margin:4px;width:4.2cm;height:6.151cm;" class="odt-zoomable" data-zoom-src="images/10000000000000E30000014CB0D83B1A.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>Python-scripts kunnen worden uitgevoerd door een server WEB. Deze server luistert naar verzoeken van clients. Vanuit het perspectief van de client komt het aanroepen van een service WEB neer op het opvragen van de URL van die service. De client kan in elke gewenste taal worden geschreven, met name in Python. We moeten kunnen „communiceren“ met een WEB-service, dat wil zeggen het Http-communicatieprotocol tussen een webserver en zijn clients begrijpen. Dat is het doel van de volgende programma’s.</p>
+<p>De webservicescripts worden uitgevoerd door de Apache-webserver van <em>WampServer</em>. Ze moeten in een specifieke map worden geplaatst:<span id="cgi-bin" name="cgi-bin" class="odt-bookmark-anchor"></span> <em>&lt;WampServer&gt;\bin\apache\apachex.y.z\cgi-bin,</em> waarbij <em>&lt;WampServer&gt;</em> de installatiemap van <em>WampServer</em> is en <em>x.y.z</em> de versie van de Apache-webserver is.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000012C0000012593D08DD1.png" width="210" height="205" style="display:inline-block; margin:4px;width:5.56cm;height:5.429cm;" class="odt-zoomable" data-zoom-src="images/100000000000012C0000012593D08DD1.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>Het is niet voldoende om de Python-scripts in de map &lt;cgi-bin&gt; te plaatsen. Het script moet op de eerste regel het pad naar de te gebruiken Python-interpreter vermelden. Dit pad wordt als opmerking weergegeven:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>#!D:\Programs\ActivePython\Python2.7.2\python.exe
+</code></pre></div>
+<p>De lezer zal dit pad aanpassen aan zijn eigen omgeving.</p>
+<p><span id="refheading383322423505" name="refheading383322423505" class="odt-bookmark-anchor"></span></p>
+<h2 id="121-clientserver-toepassing-voor-datum-en-tijd">12.1. <span style="color: #4f81bd">Client/server-toepassing voor datum en tijd</span></h2>
+<p>Onze eerste webservice wordt een datum- en tijdservice: de client ontvangt de huidige datum en tijd.</p>
+<p><span id="refheading383342423505" name="refheading383342423505" class="odt-bookmark-anchor"></span></p>
+<h3 id="1211-de-server">12.1.1. <span style="color: #4f81bd">De server</span></h3>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">Het programma (web_02)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">#!D:\Programs\ActivePython\Python2.7.2\python.exe</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span> time</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># headers</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;Content-Type: text/plain\n&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># tijd naar de client verzenden</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  # lokale tijd: aantal milliseconden sinds 01/01/1970</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  # &quot;weergaveformaat datum-tijd</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  # d: dag in twee cijfers</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  # m: maand (2 cijfers)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  # y: jaar in twee cijfers</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  # H: uur 0,23</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  # M: minuten</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  # S: seconden</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> time<span style="color:#0000ff">.</span>strftime<span style="color:#008080">(</span><span style="color:#a31515">&#x27;%d/%m/%y %H:%M:%S&#x27;</span><span style="color:#008080">,</span>time<span style="color:#0000ff">.</span>localtime<span style="color:#008080">())</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div>
+
+<p>Opmerkingen:</p>
+<ul>
+<li>regel 6: het script moet zelf een aantal HTTP-headers van het antwoord aan de client genereren. Deze worden toegevoegd aan de HTTP-headers die door de Apache-server zelf worden gegenereerd. De HTTP-header op regel 6 geeft aan de client door dat er een bron in het formaat <em>text/plain</em> wordt verzonden, dat wil zeggen onopgemaakte tekst. Let op de &quot;\n&quot; aan het einde van de header, die een lege regel achter de header genereert. Dit is verplicht: deze lege regel geeft aan de HTTP-client aan dat de HTTP-headers van het antwoord zijn afgelopen. Daarna volgt de door de client opgevraagde bron, in dit geval onopgemaakte tekst;</li>
+<li>regel 18: de naar de client verzonden bron is een tekst die de huidige datum en tijd weergeeft.</li>
+</ul>
+<p><span id="refheading383362423505" name="refheading383362423505" class="odt-bookmark-anchor"></span></p>
+<h3 id="1212-twee-tests">12.1.2. <span style="color: #4f81bd">Twee tests</span></h3>
+<p>Het bovenstaande script kan rechtstreeks door de Python-interpreter in een opdrachtvenster worden uitgevoerd, zoals we tot nu toe hebben gedaan. Zo kunnen eventuele syntaxis- of uitvoeringsfouten worden opgespoord. Het resultaat is als volgt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
+<span class="normal"><a href="#__codelineno-1-2">2</a></span>
+<span class="normal"><a href="#__codelineno-1-3">3</a></span>
+<span class="normal"><a href="#__codelineno-1-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a>cmd&gt;%python% web_02.py
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a>Content-Type: text/plain
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a>24/06/11 11:16:55
+</code></pre></div></td></tr></table></div>
+<p>Nadat het script op deze manier is getest, kunnen we het in de map &lt;<em>cgi-bin</em>&gt; van de Apache-server plaatsen (zie paragraaf<a href="#cgi-bin"><u><span style="color: #0563c1"> 12</span></u></a>). Laten we de applicatie <em>WampServer</em> starten. Hiermee worden zowel een Apache-webserver als een MySQL-database gestart. We gebruiken voorlopig alleen de webserver. Vraag vervolgens met een browser de volgende URL op: <em>http://localhost/cgi-bin/web_02.py</em>:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000054B0000010447CAD873.png" width="678" height="130" style="display:inline-block; margin:4px;width:17.926cm;height:3.44cm;" class="odt-zoomable" data-zoom-src="images/100000000000054B0000010447CAD873.png" /></td></tr></table>
+
+<ul>
+<li>in [1]: de opgevraagde URL;</li>
+<li>in [2]: het door de browser weergegeven antwoord;</li>
+<li>in [3]: de broncode die door de webbrowser is ontvangen. Dit is inderdaad de code die door het Python-script is verzonden.</li>
+</ul>
+<p>Met bepaalde tools (in dit geval Firebug, een plug-in voor de Firefox-browser) kun je de HTTP-headers bekijken die met de server worden uitgewisseld. Hierboven heeft de webbrowser de volgende HTTP-headers ontvangen:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
+<span class="normal"><a href="#__codelineno-2-2">2</a></span>
+<span class="normal"><a href="#__codelineno-2-3">3</a></span>
+<span class="normal"><a href="#__codelineno-2-4">4</a></span>
+<span class="normal"><a href="#__codelineno-2-5">5</a></span>
+<span class="normal"><a href="#__codelineno-2-6">6</a></span>
+<span class="normal"><a href="#__codelineno-2-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>HTTP/1.1 200 OK
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>Date: Fri, 24 Jun 2011 09:35:02 GMT
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a>Server: Apache/2.2.6 (Win32) PHP/5.2.5
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a>Keep-Alive: timeout=5, max=100
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a>Connection: Keep-Alive
+<a id="__codelineno-2-6" name="__codelineno-2-6"></a>Transfer-Encoding: chunked
+<a id="__codelineno-2-7" name="__codelineno-2-7"></a>Content-Type: text/plain
+</code></pre></div></td></tr></table></div>
+<p>Op regel 7 en 8 herkennen we de HTTP-header die door het Python-script is verzonden. De voorgaande headers zijn gegenereerd door de Apache-webserver.</p>
+<p><span id="refheading383382423505" name="refheading383382423505" class="odt-bookmark-anchor"></span></p>
+<h3 id="1213-een-geprogrammeerde-client">12.1.3. <span style="color: #4f81bd">Een geprogrammeerde client</span></h3>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">Het programma (client_web_02)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+<p>We schrijven nu een script dat als client voor de vorige webservice zal fungeren. We maken gebruik van de functionaliteiten van de module <em>httplib,</em> die het schrijven van HTTP-clients vergemakkelijkt.</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># -*- coding=utf-8 -*-</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span> httplib<span style="color:#008080">,</span>re</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># constanten</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">HOST<span style="color:#008080">=</span><span style="color:#a31515">&quot;localhost&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">URL<span style="color:#008080">=</span><span style="color:#a31515">&quot;/cgi-bin/web_02.py&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># verbinding</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#008080">=</span>httplib<span style="color:#0000ff">.</span>HTTPConnection<span style="color:#008080">(</span>HOST<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># opvolging</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#0000ff">.</span>set_debuglevel<span style="color:#008080">(</span>1<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># verzoek verzenden</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#0000ff">.</span>request<span style="color:#008080">(</span><span style="color:#a31515">&quot;GET&quot;</span><span style="color:#008080">,</span> URL<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># verwerking van het antwoord</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">reponse<span style="color:#008080">=</span>connexion<span style="color:#0000ff">.</span>getresponse<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># inhoud</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">contenu<span style="color:#008080">=</span>reponse<span style="color:#0000ff">.</span>read<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># verbinding verbreken</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#0000ff">.</span>close<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;------\n&quot;</span><span style="color:#008080">,</span>contenu<span style="color:#008080">,</span><span style="color:#a31515">&quot;-----\n&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># tijdgegevens ophalen</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">elements<span style="color:#008080">=</span>re<span style="color:#0000ff">.</span>match<span style="color:#008080">(</span><span style="color:#a31515">r&quot;^(\d\d)/(\d\d)/(\d\d) (\d\d):(\d\d):(\d\d)\s*$&quot;</span><span style="color:#008080">,</span>contenu<span style="color:#008080">)</span><span style="color:#0000ff">.</span>groups<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;Jour=%s,Mois=%s,An=%s,Heures=%s,Minutes=%s,Secondes=%s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>elements<span style="color:#008080">[</span>0<span style="color:#008080">],</span>elements<span style="color:#008080">[</span>1<span style="color:#008080">],</span>elements<span style="color:#008080">[</span>2<span style="color:#008080">],</span>elements<span style="color:#008080">[</span>3<span style="color:#008080">],</span>elements<span style="color:#008080">[</span>4<span style="color:#008080">],</span>elements<span style="color:#008080">[</span>5<span style="color:#008080">])</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div>
+
+<p>Opmerkingen:</p>
+<ul>
+<li>regel 3: de module <em>re</em> is nodig voor reguliere expressies, de module <em>httplib</em> voor de functies van HTTP-clients;</li>
+<li>regel 9: er wordt een HTTP-verbinding tot stand gebracht met poort 80 van HOST, zoals gedefinieerd op regel 6;</li>
+<li>regel 11: via de log kunt u de HTTP-headers van het verzoek van de client en het antwoord van de server bekijken;</li>
+<li>regel 13: de URL van de webservice wordt opgevraagd. Er zijn twee manieren om deze op te vragen: met behulp van een HTTP-commando GET of POST. Het verschil tussen beide wordt verderop uitgelegd. Hier wordt deze opgevraagd met het HTTP-commando GET;</li>
+<li>regel 15: het antwoord van de server wordt gelezen. Hier wordt het volledige antwoord ontvangen: de HTTP-headers en de door de client opgevraagde bron. In zijn antwoord kan de server de client hebben gevraagd om door te sturen. In dat geval voert de client <em>httplib</em> de omleiding automatisch uit. Het ontvangen antwoord is dus het resultaat van de omleiding;</li>
+<li>regel 17: het antwoord bestaat uit de HTTP-headers en het door de client opgevraagde document. Om alleen de HTTP-headers op te halen, gebruiken we <em>[reponse].getHeaders()</em>. Om het document op te halen, gebruiken we <em>[reponse].read();</em></li>
+<li>regel 19: zodra het antwoord van de webserver is ontvangen, wordt de verbinding met de server verbroken;</li>
+<li>we weten dat het door de server verzonden document bestaat uit één tekstregel in de vorm 15/06/11 14:56:36. In de regels 22-26 gebruiken we een reguliere expressie om de verschillende elementen van deze regel te extraheren.</li>
+</ul>
+<p><span id="refheading383402423505" name="refheading383402423505" class="odt-bookmark-anchor"></span></p>
+<h3 id="1214-resultaten">12.1.4. <span style="color: #4f81bd">Resultaten</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-3-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-3-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-3-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-3-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-3-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-3-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-3-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-3-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-3-10">10</a></span>
+<span class="normal"><a href="#__codelineno-3-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>send: &#39;GET /cgi-bin/web_02.py HTTP/1.1\r\nHost: localhost\r\nAccept-Encoding: identity\r\n\r\n&#39;
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a>reply: &#39;HTTP/1.1 200 OK\r\n&#39;
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a>header: Date: Tue, 14 Feb 2012 14:51:07 GMT
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a>header: Server: Apache/2.2.17 (Win32) PHP/5.3.5
+<a id="__codelineno-3-5" name="__codelineno-3-5"></a>header: Transfer-Encoding: chunked
+<a id="__codelineno-3-6" name="__codelineno-3-6"></a>header: Content-Type: text/plain
+<a id="__codelineno-3-7" name="__codelineno-3-7"></a>------
+<a id="__codelineno-3-8" name="__codelineno-3-8"></a>14/02/12 15:51:07
+<a id="__codelineno-3-9" name="__codelineno-3-9"></a>-----
+<a id="__codelineno-3-10" name="__codelineno-3-10"></a>
+<a id="__codelineno-3-11" name="__codelineno-3-11"></a>Jour=14,Mois=02,An=12,Heures=15,Minutes=51,Secondes=07
+</code></pre></div></td></tr></table></div>
+<p>Opmerkingen:</p>
+<ul>
+<li>regel 1: de HTTP-headers die door de client naar de webserver zijn verzonden;</li>
+<li>regels 2-6: de HTTP-headers van het antwoord van de webserver;</li>
+<li>regel 8: het door de server verzonden document;</li>
+<li>regel 11: het resultaat van de verwerking ervan;</li>
+</ul>
+<p><span id="refheading383422423505" name="refheading383422423505" class="odt-bookmark-anchor"></span></p>
+<h2 id="122-het-ophalen-door-de-server-van-de-door-de-client-verzonden-parameters">12.2. <span style="color: #4f81bd">Het ophalen door de server van de door de client verzonden parameters</span></h2>
+<p>In het HTTP-protocol heeft een client twee manieren om parameters door te geven aan de webserver:</p>
+<ol>
+<li>hij vraagt de URL van de dienst aan in de vorm </li>
+</ol>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-style:italic">GET url?param1=val1&amp;param2=val2&amp;param3=val3… </span><span style="font-style:italic">HTTP/1.0</span></span></span>
+</code></pre></div>
+
+<p>waarbij de waarden <em>vali</em> eerst moeten worden gecodeerd, zodat bepaalde gereserveerde tekens worden vervangen door hun hexadecimale waarde.</p>
+<ol>
+<li>de URL van de dienst opvragen in de vorm </li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>POST url HTTP/1.0
+</code></pre></div>
+<p>en voegt vervolgens aan de HTTP-headers die naar de server worden verzonden de volgende header toe:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Content-length: N
+</code></pre></div>
+<p>De rest van de door de client verzonden headers eindigt met een lege regel. De client kan zijn gegevens vervolgens verzenden in de vorm</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>val1&amp;param2=val2&amp;param3=val3…
+</code></pre></div>
+<p>waarbij de <em>vali</em>, net als bij de methode GET, vooraf moeten worden gecodeerd. Het aantal tekens dat naar de server wordt verzonden, moet N zijn, waarbij N de waarde is die in de header is opgegeven:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Content-length: N
+</code></pre></div>
+<p><span id="refheading383442423505" name="refheading383442423505" class="odt-bookmark-anchor"></span></p>
+<h3 id="1221-de-webservice">12.2.1. <span style="color: #4f81bd">De webservice</span></h3>
+<p>De volgende webservice ontvangt drie parameters van zijn client: <em>nom</em>, <em>prenom</em>, <em>age</em>. Deze worden opgehaald uit een soort woordenboek met de naam <em>cgi.FieldStorage,</em> dat wordt aangeleverd door de module <em>cgi</em>. De waarde <em>vali</em> van een parameter <em>parami</em> wordt verkregen via <em>vali=cgi.FieldStorage().getlist(&quot;parami&quot;)</em>. Dit levert een array op met:</p>
+<ul>
+<li>0 elementen als de parameter <em>parami</em> niet in het verzoek van de klant voorkomt;</li>
+<li>1 element als de parameter <em>parami</em> één keer in het verzoek van de klant voorkomt;</li>
+<li>n elementen als de parameter <em>parami n</em> keer in het verzoek van de klant voorkomt.</li>
+</ul>
+<p>Zodra de parameters zijn opgehaald, stuurt het script deze terug naar de klant.</p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">Het programma (web_03)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">#!D:\Programs\ActivePython\Python2.7.2\python.exe</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span> cgi</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># headers</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;Content-Type: text/plain\n&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># het ophalen door de server van de door de client verzonden informatie</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># hier voornaam=P&amp;achternaam=N&amp;leeftijd=A</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">formulaire<span style="color:#008080">=</span>cgi<span style="color:#0000ff">.</span>FieldStorage<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># deze worden teruggestuurd naar de client</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;informations recues du service web [prenom=%s,nom=%s,age=%s]&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>formulaire<span style="color:#0000ff">.</span>getlist<span style="color:#008080">(</span><span style="color:#a31515">&quot;prenom&quot;</span><span style="color:#008080">),</span>formulaire<span style="color:#0000ff">.</span>getlist<span style="color:#008080">(</span><span style="color:#a31515">&quot;nom&quot;</span><span style="color:#008080">),</span>formulaire<span style="color:#0000ff">.</span>getlist<span style="color:#008080">(</span><span style="color:#a31515">&quot;age&quot;</span><span style="color:#008080">))</span></span></span>
+</code></pre></div>
+
+<p>Er kan een test worden uitgevoerd met een webbrowser:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000004010000012EB70D9054.png" width="513" height="151" style="display:inline-block; margin:4px;width:13.561cm;height:3.995cm;" class="odt-zoomable" data-zoom-src="images/10000000000004010000012EB70D9054.png" /></td></tr></table>
+
+<p>In [1], de URL van de webservice. Let op de aanwezigheid van de drie parameters <em>nom</em>, <em>prenom</em>, <em>age</em>. In [2] het antwoord van de webservice.</p>
+<p><span id="refheading383462423505" name="refheading383462423505" class="odt-bookmark-anchor"></span></p>
+<h3 id="1222-de-client-get">12.2.2. <span style="color: #4f81bd">De client GET</span></h3>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">Het programma (client_web_03_GET)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># -*- coding=utf-8 -*-</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span> httplib<span style="color:#008080">,</span>urllib</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># constanten</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">HOST<span style="color:#008080">=</span><span style="color:#a31515">&quot;localhost&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">URL<span style="color:#008080">=</span><span style="color:#a31515">&quot;/cgi-bin/web_03.py&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">PRENOM<span style="color:#008080">=</span><span style="color:#a31515">&quot;Jean-Paul&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">NOM<span style="color:#008080">=</span><span style="color:#a31515">&quot;de la Huche&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">AGE<span style="color:#008080">=</span>42</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># de parameters moeten worden gecodeerd voordat ze naar de server worden verzonden</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">params <span style="color:#008080">=</span> urllib<span style="color:#0000ff">.</span>urlencode<span style="color:#008080">({</span><span style="color:#a31515">&#x27;nom&#x27;</span><span style="color:#008080">:</span> NOM<span style="color:#008080">,</span> <span style="color:#a31515">&#x27;prenom&#x27;</span><span style="color:#008080">:</span> PRENOM<span style="color:#008080">,</span> <span style="color:#a31515">&#x27;age&#x27;</span><span style="color:#008080">:</span> AGE<span style="color:#008080">})</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># de parameters worden aan het einde van de URL geplaatst</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">URL<span style="color:#008080">+=</span><span style="color:#a31515">&quot;?&quot;</span><span style="color:#008080">+</span>params</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># verbinding</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#008080">=</span>httplib<span style="color:#0000ff">.</span>HTTPConnection<span style="color:#008080">(</span>HOST<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># tracking</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#0000ff">.</span>set_debuglevel<span style="color:#008080">(</span>1<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># het verzoek verzenden</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#0000ff">.</span>request<span style="color:#008080">(</span><span style="color:#a31515">&quot;GET&quot;</span><span style="color:#008080">,</span>URL<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># verwerking van het antwoord</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">reponse<span style="color:#008080">=</span>connexion<span style="color:#0000ff">.</span>getresponse<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># inhoud</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">contenu<span style="color:#008080">=</span>reponse<span style="color:#0000ff">.</span>read<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> contenu<span style="color:#008080">,</span><span style="color:#a31515">&quot;\n&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># verbinding verbreken</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#0000ff">.</span>close<span style="color:#008080">()</span></span></span>
+</code></pre></div>
+
+<p>Opmerkingen:</p>
+<ul>
+<li>regels 8-10: de waarden van de 3 parameters die naar de webservice worden verzonden;</li>
+<li>regel 13: deze moeten worden gecodeerd. Dit gebeurt met behulp van de methode <em>urlencode</em> van de module <em>urllib</em>. Deze module wordt geïmporteerd op regel 3. De methode accepteert als parameter een woordenboek <em>{param1:val1, param2:val2, ...};</em></li>
+<li>regel 15: in een GET-opdracht (regel 21) moet de client de gecodeerde parameters aan het einde van de URL van de webservice plaatsen;</li>
+<li>de volgende regels zijn al besproken.</li>
+</ul>
+<p><span id="refheading383482423505" name="refheading383482423505" class="odt-bookmark-anchor"></span></p>
+<h3 id="1223-de-resultaten">12.2.3. <span style="color: #4f81bd">De resultaten</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1">1</a></span>
+<span class="normal"><a href="#__codelineno-8-2">2</a></span>
+<span class="normal"><a href="#__codelineno-8-3">3</a></span>
+<span class="normal"><a href="#__codelineno-8-4">4</a></span>
+<span class="normal"><a href="#__codelineno-8-5">5</a></span>
+<span class="normal"><a href="#__codelineno-8-6">6</a></span>
+<span class="normal"><a href="#__codelineno-8-7">7</a></span>
+<span class="normal"><a href="#__codelineno-8-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a>dos&gt;%python% client_03_GET.py
+<a id="__codelineno-8-2" name="__codelineno-8-2"></a>send: &#39;GET /cgi-bin/web_03.py?nom=de+la+Huche&amp;age=42&amp;prenom=Jean-Paul HTTP/1.1\r\nHost: localhost\r\nAccept-Encoding: identity\r\n\r\n&#39;
+<a id="__codelineno-8-3" name="__codelineno-8-3"></a>reply: &#39;HTTP/1.1 200 OK\r\n&#39;
+<a id="__codelineno-8-4" name="__codelineno-8-4"></a>header: Date: Wed, 15 Jun 2011 13:22:15 GMT
+<a id="__codelineno-8-5" name="__codelineno-8-5"></a>header: Server: Apache/2.2.6 (Win32) PHP/5.2.5
+<a id="__codelineno-8-6" name="__codelineno-8-6"></a>header: Transfer-Encoding: chunked
+<a id="__codelineno-8-7" name="__codelineno-8-7"></a>header: Content-Type: text/plain
+<a id="__codelineno-8-8" name="__codelineno-8-8"></a>informations recues du client [[&#39;Jean-Paul&#39;],[&#39;de la Huche&#39;],[&#39;42&#39;]]
+</code></pre></div></td></tr></table></div>
+<p>Opmerkingen:</p>
+<ul>
+<li>regel 2: let op de codering van de parameters (naam, voornaam, leeftijd);</li>
+<li>regel 8: het antwoord van de webservice.</li>
+</ul>
+<p><span id="refheading383502423505" name="refheading383502423505" class="odt-bookmark-anchor"></span></p>
+<h3 id="1224-de-client-post">12.2.4. <span style="color: #4f81bd">De client POST</span></h3>
+<p>De client POST is vergelijkbaar met de client GET, behalve dat de gecodeerde parameters niet langer deel uitmaken van het doel URL. Ze worden doorgegeven als derde argument van het verzoek POST (regel 19).</p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">Het programma (client_web_03_POST)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># -*- coding=utf-8 -*-</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span> httplib<span style="color:#008080">,</span>urllib</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># constanten</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">HOST<span style="color:#008080">=</span><span style="color:#a31515">&quot;localhost&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">URL<span style="color:#008080">=</span><span style="color:#a31515">&quot;/cgi-bin/web_03.py&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">PRENOM<span style="color:#008080">=</span><span style="color:#a31515">&quot;Jean-Paul&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">NOM<span style="color:#008080">=</span><span style="color:#a31515">&quot;de la Huche&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">AGE<span style="color:#008080">=</span>42</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># de parameters moeten worden gecodeerd voordat ze naar de server worden verzonden</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">params <span style="color:#008080">=</span> urllib<span style="color:#0000ff">.</span>urlencode<span style="color:#008080">({</span><span style="color:#a31515">&#x27;nom&#x27;</span><span style="color:#008080">:</span> NOM<span style="color:#008080">,</span> <span style="color:#a31515">&#x27;prenom&#x27;</span><span style="color:#008080">:</span> PRENOM<span style="color:#008080">,</span> <span style="color:#a31515">&#x27;age&#x27;</span><span style="color:#008080">:</span> AGE<span style="color:#008080">})</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># verbinding</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#008080">=</span>httplib<span style="color:#0000ff">.</span>HTTPConnection<span style="color:#008080">(</span>HOST<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># tracking</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#0000ff">.</span>set_debuglevel<span style="color:#008080">(</span>1<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># het verzoek verzenden</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#0000ff">.</span>request<span style="color:#008080">(</span><span style="color:#a31515">&quot;POST&quot;</span><span style="color:#008080">,</span>URL<span style="color:#008080">,</span>params<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># verwerking van het antwoord</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">reponse<span style="color:#008080">=</span>connexion<span style="color:#0000ff">.</span>getresponse<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># inhoud</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">contenu<span style="color:#008080">=</span>reponse<span style="color:#0000ff">.</span>read<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> contenu<span style="color:#008080">,</span><span style="color:#a31515">&quot;\n&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># verbinding verbreken</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#0000ff">.</span>close<span style="color:#008080">()</span></span></span>
+</code></pre></div>
+
+<p><span id="refheading383522423505" name="refheading383522423505" class="odt-bookmark-anchor"></span></p>
+<h3 id="1225-de-resultaten">12.2.5. <span style="color: #4f81bd">De resultaten</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">1</a></span>
+<span class="normal"><a href="#__codelineno-9-2">2</a></span>
+<span class="normal"><a href="#__codelineno-9-3">3</a></span>
+<span class="normal"><a href="#__codelineno-9-4">4</a></span>
+<span class="normal"><a href="#__codelineno-9-5">5</a></span>
+<span class="normal"><a href="#__codelineno-9-6">6</a></span>
+<span class="normal"><a href="#__codelineno-9-7">7</a></span>
+<span class="normal"><a href="#__codelineno-9-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a>dos&gt;%python% client_03_POST.py
+<a id="__codelineno-9-2" name="__codelineno-9-2"></a>send: &#39;POST /cgi-bin/web_03.py HTTP/1.1\r\nHost: localhost\r\nAccept-Encoding:identity\r\nContent-Length: 39\r\n\r\nnom=de+la+Huche&amp;age=42&amp;prenom=Jean-Paul&#39;
+<a id="__codelineno-9-3" name="__codelineno-9-3"></a>reply: &#39;HTTP/1.1 200 OK\r\n&#39;
+<a id="__codelineno-9-4" name="__codelineno-9-4"></a>header: Date: Fri, 24 Jun 2011 12:03:31 GMT
+<a id="__codelineno-9-5" name="__codelineno-9-5"></a>header: Server: Apache/2.2.6 (Win32) PHP/5.2.5
+<a id="__codelineno-9-6" name="__codelineno-9-6"></a>header: Transfer-Encoding: chunked
+<a id="__codelineno-9-7" name="__codelineno-9-7"></a>header: Content-Type: text/plain
+<a id="__codelineno-9-8" name="__codelineno-9-8"></a>informations recues du service web [prenom=[&#39;Jean-Paul&#39;],nom=[&#39;de la Huche&#39;],age=[&#39;42&#39;]]
+</code></pre></div></td></tr></table></div>
+<p>Opmerkingen:</p>
+<ul>
+<li>let op regel 2, de methode die door de client POST wordt gebruikt om de gecodeerde parameters te verzenden:<ul>
+<li>de HTTP-header <em>Content-Length</em> geeft het aantal tekens aan dat naar de webservice wordt verzonden;</li>
+<li>deze HTTP-header wordt vervolgens gevolgd door een lege regel die het einde van de HTTP-headers aangeeft;</li>
+<li>daarna worden de 39 tekens van de gecodeerde parameters verzonden.</li>
+</ul>
+</li>
+<li>regel 8: het antwoord van de webservice.</li>
+</ul>
+<p><span id="refheading383542423505" name="refheading383542423505" class="odt-bookmark-anchor"></span></p>
+<h2 id="123-het-ophalen-van-omgevingsvariabelen-van-een-webservice">12.3. <span style="color: #4f81bd">Het ophalen van omgevingsvariabelen van een webservice</span></h2>
+<p><span id="refheading383562423505" name="refheading383562423505" class="odt-bookmark-anchor"></span></p>
+<h3 id="1231-de-webservice">12.3.1. <span style="color: #4f81bd">De webservice</span></h3>
+<p>Het Python-CGI-script wordt uitgevoerd in een systeemomgeving die over attributen beschikt. Deze attributen en hun waarden zijn beschikbaar in een woordenboek met de naam <em>os.environ</em>.</p>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">Het programma (web_04)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">#!D:\Programs\ActivePython\Python2.7.2\python.exe</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span> os</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># headers</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> <span style="color:#a31515">&quot;Content-Type: text/plain\n&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># omgevingsinformatie</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">for</span> <span style="color:#008080">(</span>cle<span style="color:#008080">,</span>valeur<span style="color:#008080">)</span> <span style="color:#0000ff">in</span> os<span style="color:#0000ff">.</span>environ<span style="color:#0000ff">.</span>items<span style="color:#008080">():</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">    print</span> <span style="color:#a31515">&quot;%s : %s&quot;</span> <span style="color:#008080">%</span> <span style="color:#008080">(</span>cle<span style="color:#008080">,</span>valeur<span style="color:#008080">)</span></span></span>
+</code></pre></div>
+
+<p><strong>Opmerkingen</strong>:</p>
+<ul>
+<li>regel 3: de module <em>os</em> moet worden geïmporteerd om over de &quot;systeemvariabelen&quot; te kunnen beschikken.</li>
+</ul>
+<p>Als je het bovenstaande script direct uitvoert (c.a.d als consolescript en niet als cgi), krijg je in de console de volgende resultaten:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-10-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-10-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-10-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-10-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-10-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-10-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-10-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-10-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-10-10">10</a></span>
+<span class="normal"><a href="#__codelineno-10-11">11</a></span>
+<span class="normal"><a href="#__codelineno-10-12">12</a></span>
+<span class="normal"><a href="#__codelineno-10-13">13</a></span>
+<span class="normal"><a href="#__codelineno-10-14">14</a></span>
+<span class="normal"><a href="#__codelineno-10-15">15</a></span>
+<span class="normal"><a href="#__codelineno-10-16">16</a></span>
+<span class="normal"><a href="#__codelineno-10-17">17</a></span>
+<span class="normal"><a href="#__codelineno-10-18">18</a></span>
+<span class="normal"><a href="#__codelineno-10-19">19</a></span>
+<span class="normal"><a href="#__codelineno-10-20">20</a></span>
+<span class="normal"><a href="#__codelineno-10-21">21</a></span>
+<span class="normal"><a href="#__codelineno-10-22">22</a></span>
+<span class="normal"><a href="#__codelineno-10-23">23</a></span>
+<span class="normal"><a href="#__codelineno-10-24">24</a></span>
+<span class="normal"><a href="#__codelineno-10-25">25</a></span>
+<span class="normal"><a href="#__codelineno-10-26">26</a></span>
+<span class="normal"><a href="#__codelineno-10-27">27</a></span>
+<span class="normal"><a href="#__codelineno-10-28">28</a></span>
+<span class="normal"><a href="#__codelineno-10-29">29</a></span>
+<span class="normal"><a href="#__codelineno-10-30">30</a></span>
+<span class="normal"><a href="#__codelineno-10-31">31</a></span>
+<span class="normal"><a href="#__codelineno-10-32">32</a></span>
+<span class="normal"><a href="#__codelineno-10-33">33</a></span>
+<span class="normal"><a href="#__codelineno-10-34">34</a></span>
+<span class="normal"><a href="#__codelineno-10-35">35</a></span>
+<span class="normal"><a href="#__codelineno-10-36">36</a></span>
+<span class="normal"><a href="#__codelineno-10-37">37</a></span>
+<span class="normal"><a href="#__codelineno-10-38">38</a></span>
+<span class="normal"><a href="#__codelineno-10-39">39</a></span>
+<span class="normal"><a href="#__codelineno-10-40">40</a></span>
+<span class="normal"><a href="#__codelineno-10-41">41</a></span>
+<span class="normal"><a href="#__codelineno-10-42">42</a></span>
+<span class="normal"><a href="#__codelineno-10-43">43</a></span>
+<span class="normal"><a href="#__codelineno-10-44">44</a></span>
+<span class="normal"><a href="#__codelineno-10-45">45</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="n">Content</span><span class="o">-</span><span class="n">Type</span><span class="p">:</span><span class="w"> </span><span class="n">text</span><span class="o">/</span><span class="n">plain</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2"></a>
+<a id="__codelineno-10-3" name="__codelineno-10-3"></a><span class="n">TMP</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Users</span><span class="err">\</span><span class="n">SERGET</span><span class="o">~</span><span class="mi">1</span><span class="err">\</span><span class="n">AppData</span><span class="err">\</span><span class="n">Local</span><span class="err">\</span><span class="n">Temp</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4"></a><span class="n">COMPUTERNAME</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">GPORTPERS3</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5"></a><span class="n">USERDOMAIN</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Gportpers3</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6"></a><span class="n">VS100COMNTOOLS</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">D</span><span class="p">:</span><span class="err">\</span><span class="n">Programs</span><span class="err">\</span><span class="n">dotnet</span><span class="err">\</span><span class="n">Visual</span><span class="w"> </span><span class="n">Studio</span><span class="w"> </span><span class="mi">10</span><span class="err">\</span><span class="n">Common7</span><span class="err">\</span><span class="n">Tools</span><span class="err">\</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7"></a><span class="n">VISUALSTUDIODIR</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">D</span><span class="p">:</span><span class="err">\</span><span class="n">Documents</span><span class="err">\</span><span class="n">Visual</span><span class="w"> </span><span class="n">Studio</span><span class="w"> </span><span class="mi">2010</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8"></a><span class="n">PSMODULEPATH</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Windows</span><span class="err">\</span><span class="n">system32</span><span class="err">\</span><span class="n">WindowsPowerShell</span><span class="err">\</span><span class="n">v1</span><span class="mf">.0</span><span class="err">\</span><span class="n">Modules</span><span class="err">\</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9"></a><span class="n">COMMONPROGRAMFILES</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Program</span><span class="w"> </span><span class="nf">Files</span><span class="w"> </span><span class="p">(</span><span class="n">x86</span><span class="p">)</span><span class="err">\</span><span class="n">Common</span><span class="w"> </span><span class="n">Files</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10"></a><span class="n">PROCESSOR_IDENTIFIER</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Intel64</span><span class="w"> </span><span class="n">Family</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="n">Model</span><span class="w"> </span><span class="mi">42</span><span class="w"> </span><span class="n">Stepping</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="n">GenuineIntel</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11"></a><span class="n">PROGRAMFILES</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Program</span><span class="w"> </span><span class="nf">Files</span><span class="w"> </span><span class="p">(</span><span class="n">x86</span><span class="p">)</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12"></a><span class="n">PROCESSOR_REVISION</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="n">a07</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13"></a><span class="n">SYSTEMROOT</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Windows</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14"></a><span class="n">PATH</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">D</span><span class="p">:</span><span class="err">\</span><span class="n">Programs</span><span class="err">\</span><span class="n">ActivePython</span><span class="err">\</span><span class="n">Python2</span><span class="mf">.7.2</span><span class="err">\</span><span class="p">;</span><span class="n">D</span><span class="p">:</span><span class="err">\</span><span class="n">Programs</span><span class="err">\</span><span class="n">ActivePython</span><span class="err">\</span><span class="n">Python2</span><span class="mf">.7.2</span><span class="err">\</span><span class="n">Scripts</span><span class="p">;</span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Program</span><span class="w"> </span><span class="n">Files</span><span class="err">\</span><span class="n">Common</span><span class="w"> </span><span class="n">Files</span><span class="err">\</span><span class="n">Microsoft</span><span class="w"> </span><span class="n">Shared</span><span class="err">\</span><span class="n">Windows</span><span class="w"> </span><span class="n">Live</span><span class="p">;...</span>
+<a id="__codelineno-10-15" name="__codelineno-10-15"></a><span class="n">PROGRAMFILES</span><span class="p">(</span><span class="n">X86</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Program</span><span class="w"> </span><span class="nf">Files</span><span class="w"> </span><span class="p">(</span><span class="n">x86</span><span class="p">)</span>
+<a id="__codelineno-10-16" name="__codelineno-10-16"></a><span class="n">WINDOWS_TRACING_FLAGS</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">3</span>
+<a id="__codelineno-10-17" name="__codelineno-10-17"></a><span class="n">TEMP</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Users</span><span class="err">\</span><span class="n">SERGET</span><span class="o">~</span><span class="mi">1</span><span class="err">\</span><span class="n">AppData</span><span class="err">\</span><span class="n">Local</span><span class="err">\</span><span class="n">Temp</span>
+<a id="__codelineno-10-18" name="__codelineno-10-18"></a><span class="nf">COMMONPROGRAMFILES</span><span class="p">(</span><span class="n">X86</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Program</span><span class="w"> </span><span class="nf">Files</span><span class="w"> </span><span class="p">(</span><span class="n">x86</span><span class="p">)</span><span class="err">\</span><span class="n">Common</span><span class="w"> </span><span class="n">Files</span>
+<a id="__codelineno-10-19" name="__codelineno-10-19"></a><span class="n">PROCESSOR_ARCHITECTURE</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">x86</span>
+<a id="__codelineno-10-20" name="__codelineno-10-20"></a><span class="n">ALLUSERSPROFILE</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">ProgramData</span>
+<a id="__codelineno-10-21" name="__codelineno-10-21"></a><span class="n">LOCALAPPDATA</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Users</span><span class="err">\</span><span class="n">Serge</span><span class="w"> </span><span class="n">TahÚ</span><span class="err">\</span><span class="n">AppData</span><span class="err">\</span><span class="n">Local</span>
+<a id="__codelineno-10-22" name="__codelineno-10-22"></a><span class="n">HOMEPATH</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">\</span><span class="n">Users</span><span class="err">\</span><span class="n">Serge</span><span class="w"> </span><span class="n">TahÚ</span>
+<a id="__codelineno-10-23" name="__codelineno-10-23"></a><span class="n">PROGRAMW6432</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Program</span><span class="w"> </span><span class="n">Files</span>
+<a id="__codelineno-10-24" name="__codelineno-10-24"></a><span class="n">USERNAME</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Serge</span><span class="w"> </span><span class="n">TahÚ</span>
+<a id="__codelineno-10-25" name="__codelineno-10-25"></a><span class="n">LOGONSERVER</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="err">\\</span><span class="n">GPORTPERS3</span>
+<a id="__codelineno-10-26" name="__codelineno-10-26"></a><span class="n">PROMPT</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">$P$G</span>
+<a id="__codelineno-10-27" name="__codelineno-10-27"></a><span class="n">SESSIONNAME</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Console</span>
+<a id="__codelineno-10-28" name="__codelineno-10-28"></a><span class="n">PROGRAMDATA</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">ProgramData</span>
+<a id="__codelineno-10-29" name="__codelineno-10-29"></a><span class="n">PATHEXT</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="p">.</span><span class="na">COM</span><span class="p">;.</span><span class="na">EXE</span><span class="p">;.</span><span class="na">BAT</span><span class="p">;.</span><span class="na">CMD</span><span class="p">;.</span><span class="na">VBS</span><span class="p">;.</span><span class="na">VBE</span><span class="p">;.</span><span class="na">JS</span><span class="p">;.</span><span class="na">JSE</span><span class="p">;.</span><span class="na">WSF</span><span class="p">;.</span><span class="na">WSH</span><span class="p">;.</span><span class="na">MSC</span><span class="p">;.</span><span class="na">py</span><span class="p">;.</span><span class="na">pyw</span>
+<a id="__codelineno-10-30" name="__codelineno-10-30"></a><span class="n">FP_NO_HOST_CHECK</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">NO</span>
+<a id="__codelineno-10-31" name="__codelineno-10-31"></a><span class="n">WINDIR</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Windows</span>
+<a id="__codelineno-10-32" name="__codelineno-10-32"></a><span class="n">PYTHON</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">D</span><span class="p">:</span><span class="err">\</span><span class="n">Programs</span><span class="err">\</span><span class="n">python</span><span class="err">\</span><span class="n">python2</span><span class="mf">.7.2</span><span class="err">\</span><span class="n">python</span>
+<a id="__codelineno-10-33" name="__codelineno-10-33"></a><span class="n">WINDOWS_TRACING_LOGFILE</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">BVTBin</span><span class="err">\</span><span class="n">Tests</span><span class="err">\</span><span class="n">installpackage</span><span class="err">\</span><span class="n">csilogfile</span><span class="p">.</span><span class="na">log</span>
+<a id="__codelineno-10-34" name="__codelineno-10-34"></a><span class="n">HOMEDRIVE</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span>
+<a id="__codelineno-10-35" name="__codelineno-10-35"></a><span class="n">SYSTEMDRIVE</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span>
+<a id="__codelineno-10-36" name="__codelineno-10-36"></a><span class="n">COMSPEC</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Windows</span><span class="err">\</span><span class="n">system32</span><span class="err">\</span><span class="n">cmd</span><span class="p">.</span><span class="na">exe</span>
+<a id="__codelineno-10-37" name="__codelineno-10-37"></a><span class="n">NUMBER_OF_PROCESSORS</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">8</span>
+<a id="__codelineno-10-38" name="__codelineno-10-38"></a><span class="n">VBOX_INSTALL_PATH</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">D</span><span class="p">:</span><span class="err">\</span><span class="n">Programs</span><span class="err">\</span><span class="n">systeme</span><span class="err">\</span><span class="n">Oracle</span><span class="err">\</span><span class="n">VirtualBox</span><span class="err">\</span>
+<a id="__codelineno-10-39" name="__codelineno-10-39"></a><span class="n">APPDATA</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Users</span><span class="err">\</span><span class="n">Serge</span><span class="w"> </span><span class="n">TahÚ</span><span class="err">\</span><span class="n">AppData</span><span class="err">\</span><span class="n">Roaming</span>
+<a id="__codelineno-10-40" name="__codelineno-10-40"></a><span class="n">PROCESSOR_LEVEL</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">6</span>
+<a id="__codelineno-10-41" name="__codelineno-10-41"></a><span class="n">PROCESSOR_ARCHITEW6432</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">AMD64</span>
+<a id="__codelineno-10-42" name="__codelineno-10-42"></a><span class="n">COMMONPROGRAMW6432</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Program</span><span class="w"> </span><span class="n">Files</span><span class="err">\</span><span class="n">Common</span><span class="w"> </span><span class="n">Files</span>
+<a id="__codelineno-10-43" name="__codelineno-10-43"></a><span class="n">OS</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Windows_NT</span>
+<a id="__codelineno-10-44" name="__codelineno-10-44"></a><span class="n">PUBLIC</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Users</span><span class="err">\</span><span class="n">Public</span>
+<a id="__codelineno-10-45" name="__codelineno-10-45"></a><span class="n">USERPROFILE</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">C</span><span class="p">:</span><span class="err">\</span><span class="n">Users</span><span class="err">\</span><span class="n">Serge</span><span class="w"> </span><span class="n">TahÚ</span>
+</code></pre></div></td></tr></table></div>
+<p>In een webbrowser (dan wordt het CGI-script uitgevoerd) krijg je de volgende resultaten:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000028F000001D53BEB8E8A.png" width="458" height="328" style="display:inline-block; margin:4px;width:12.13cm;height:8.691cm;" class="odt-zoomable" data-zoom-src="images/100000000000028F000001D53BEB8E8A.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>Merk op dat de verkregen omgeving niet dezelfde is, afhankelijk van de uitvoeringscontext.</p>
+<p><span id="refheading383582423505" name="refheading383582423505" class="odt-bookmark-anchor"></span></p>
+<h3 id="1232-het-geprogrammeerde-clientprogramma">12.3.2. <span style="color: #4f81bd">Het geprogrammeerde clientprogramma</span></h3>
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="top" />
+<div style="margin:0 0 0.75em 0; background-color:#e6e6e6; padding:0.35em 0.6em">Het programma (client_web_04)</div>
+
+<hr style="border:0; border-top:0.99pt solid #000000; margin:0.75em 0;" data-odt-border="bottom" />
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># -*- coding=utf-8 -*-</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span> httplib</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># constanten</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">HOST<span style="color:#008080">=</span><span style="color:#a31515">&quot;localhost&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">URL<span style="color:#008080">=</span><span style="color:#a31515">&quot;/cgi-bin/web_04.py&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># verbinding</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#008080">=</span>httplib<span style="color:#0000ff">.</span>HTTPConnection<span style="color:#008080">(</span>HOST<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># verzoek verzenden</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">connexion<span style="color:#0000ff">.</span>request<span style="color:#008080">(</span><span style="color:#a31515">&quot;GET&quot;</span><span style="color:#008080">,</span> URL<span style="color:#008080">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># verwerking van het antwoord</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">reponse<span style="color:#008080">=</span>connexion<span style="color:#0000ff">.</span>getresponse<span style="color:#008080">()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># inhoud</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">print</span> reponse<span style="color:#0000ff">.</span>read<span style="color:#008080">()</span></span></span>
+</code></pre></div>
+
+<p><span id="refheading383602423505" name="refheading383602423505" class="odt-bookmark-anchor"></span></p>
+<h3 id="1233-resultaten">12.3.3. <span style="color: #4f81bd">Resultaten</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-11-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-11-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-11-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-11-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-11-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-11-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-11-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-11-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-11-10">10</a></span>
+<span class="normal"><a href="#__codelineno-11-11">11</a></span>
+<span class="normal"><a href="#__codelineno-11-12">12</a></span>
+<span class="normal"><a href="#__codelineno-11-13">13</a></span>
+<span class="normal"><a href="#__codelineno-11-14">14</a></span>
+<span class="normal"><a href="#__codelineno-11-15">15</a></span>
+<span class="normal"><a href="#__codelineno-11-16">16</a></span>
+<span class="normal"><a href="#__codelineno-11-17">17</a></span>
+<span class="normal"><a href="#__codelineno-11-18">18</a></span>
+<span class="normal"><a href="#__codelineno-11-19">19</a></span>
+<span class="normal"><a href="#__codelineno-11-20">20</a></span>
+<span class="normal"><a href="#__codelineno-11-21">21</a></span>
+<span class="normal"><a href="#__codelineno-11-22">22</a></span>
+<span class="normal"><a href="#__codelineno-11-23">23</a></span>
+<span class="normal"><a href="#__codelineno-11-24">24</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1"></a>SERVER_SOFTWARE : Apache/2.2.17 (Win32) PHP/5.3.5
+<a id="__codelineno-11-2" name="__codelineno-11-2"></a>SCRIPT_NAME : /cgi-bin/web_04.py
+<a id="__codelineno-11-3" name="__codelineno-11-3"></a>SERVER_SIGNATURE :
+<a id="__codelineno-11-4" name="__codelineno-11-4"></a>REQUEST_METHOD : GET
+<a id="__codelineno-11-5" name="__codelineno-11-5"></a>SERVER_PROTOCOL : HTTP/1.1
+<a id="__codelineno-11-6" name="__codelineno-11-6"></a>QUERY_STRING :
+<a id="__codelineno-11-7" name="__codelineno-11-7"></a>SYSTEMROOT : C:\Windows
+<a id="__codelineno-11-8" name="__codelineno-11-8"></a>SERVER_NAME : localhost
+<a id="__codelineno-11-9" name="__codelineno-11-9"></a>REMOTE_ADDR : 127.0.0.1
+<a id="__codelineno-11-10" name="__codelineno-11-10"></a>SERVER_PORT : 80
+<a id="__codelineno-11-11" name="__codelineno-11-11"></a>SERVER_ADDR : 127.0.0.1
+<a id="__codelineno-11-12" name="__codelineno-11-12"></a>DOCUMENT_ROOT : D:/Programs/sgbd/wamp/www/
+<a id="__codelineno-11-13" name="__codelineno-11-13"></a>COMSPEC : C:\Windows\system32\cmd.exe
+<a id="__codelineno-11-14" name="__codelineno-11-14"></a>SCRIPT_FILENAME : D:/Programs/sgbd/wamp/bin/apache/Apache2.2.17/cgi-bin/web_04.py
+<a id="__codelineno-11-15" name="__codelineno-11-15"></a>SERVER_ADMIN : admin@localhost
+<a id="__codelineno-11-16" name="__codelineno-11-16"></a>PATH : D:\Programs\ActivePython\Python2.7.2\;D:\Programs\ActivePython\Python2.7.
+<a id="__codelineno-11-17" name="__codelineno-11-17"></a>2\Scripts;C:\Program Files\Common Files\Microsoft Shared\Windows Live;...
+<a id="__codelineno-11-18" name="__codelineno-11-18"></a>HTTP_HOST : localhost
+<a id="__codelineno-11-19" name="__codelineno-11-19"></a>PATHEXT : .COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.py;.pyw
+<a id="__codelineno-11-20" name="__codelineno-11-20"></a>REQUEST_URI : /cgi-bin/web_04.py
+<a id="__codelineno-11-21" name="__codelineno-11-21"></a>WINDIR : C:\Windows
+<a id="__codelineno-11-22" name="__codelineno-11-22"></a>GATEWAY_INTERFACE : CGI/1.1
+<a id="__codelineno-11-23" name="__codelineno-11-23"></a>REMOTE_PORT : 58468
+<a id="__codelineno-11-24" name="__codelineno-11-24"></a>HTTP_ACCEPT_ENCODING : identity
+</code></pre></div></td></tr></table></div>
+<p>Merk op dat de geprogrammeerde client niet precies hetzelfde antwoord ontvangt als de webbrowser. Dit komt doordat de webbrowser informatie naar de webserver heeft gestuurd die door de webserver is gebruikt om het antwoord samen te stellen. In dit geval heeft de geprogrammeerde client geen informatie over zichzelf verzonden.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Deze cursus-tutorial, geschreven door <strong>Serge Tahé</strong>, wordt aan het publiek ter beschikking gesteld volgens de voorwaarden van de
+        <em>Creative Commons Naamsvermelding – Geen commercieel gebruik –
+        Gelijk delen 3.0 ongewijzigd</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
